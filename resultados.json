@@ -1,0 +1,19 @@
+{
+  "respondiveis": 8,
+  "fora_do_escopo": 4,
+  "hit_at_1": 0.75,
+  "hit_at_k": 1.0,
+  "mrr_at_k": 0.875,
+  "abstencoes_corretas": 3,
+  "posicoes": [
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+  ],
+  "k": 5
+}
