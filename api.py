@@ -1,6 +1,7 @@
 """API local de consulta a um acervo configurado pelo operador."""
 from hashlib import sha256
 from hmac import compare_digest
+import io
 import json
 import math
 import os
@@ -51,7 +52,7 @@ def create_app(acervo=None, limiar=None, chave=None, modelo=None):
     generator = Ollama(selected) if selected else None
     raw = path.read_bytes()
     version = sha256(raw).hexdigest()
-    index = Search(json.loads(line) for line in raw.decode('utf-8-sig').splitlines() if line.strip())
+    index = Search(json.loads(line) for line in io.StringIO(raw.decode('utf-8-sig')) if line.strip())
     app = FastAPI(title="GovRAG", version="1.0.0")
 
     def authorize(key: str | None = Security(KEY_HEADER)):
@@ -72,6 +73,8 @@ def create_app(acervo=None, limiar=None, chave=None, modelo=None):
         result = answer(index, body.pergunta, min_score=limiar, generator=generator)
         if result["status"] == "falha_gerador":
             raise HTTPException(503, "Gerador local indisponível")
+        if result["status"] == "citacao_invalida":
+            raise HTTPException(502, "O gerador retornou citação inválida")
         return result
 
     app.mount("/painel", StaticFiles(directory=ROOT / "web", html=True), name="painel")

@@ -21,7 +21,17 @@ class AnswerTest(unittest.TestCase):
         for cited in [dict(trecho=2, citacao=self.quote),
                       dict(trecho=1, citacao="Prazo padrão de quarenta dias úteis.")]:
             self.assertEqual(answer(self.index, "prazo", 0, lambda *_: json.dumps(cited)),
-                             {"status": "evidencia_insuficiente"})
+                             {"status": "citacao_invalida"})
+        self.assertEqual(answer(self.index, "prazo", 0, lambda *_: "{}"),
+                         {"status": "evidencia_insuficiente"})
+
+    def test_evaluator_separates_invalid_quote_from_abstention(self):
+        from avaliar_respostas import evaluate
+        corpus = Search(read_jsonl("lgpd.jsonl"))
+        question = {"pergunta": "Quem deve indicar o encarregado pelo tratamento?", "id": None}
+        fixture = json.dumps({"trecho": 4, "citacao": self.quote})
+        result = evaluate(corpus, [question], lambda *_: fixture)
+        self.assertEqual(result["totais"], {"citacao_invalida": 1})
 
     def test_low_coverage_abstains(self):
         self.assertEqual(

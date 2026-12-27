@@ -12,8 +12,8 @@ def evaluate(index, questions, generator=None, *, min_coverage=.5):
     for item in questions:
         question = item["pergunta"]
         result = answer(index, question, generator=generator, min_coverage=min_coverage)
-        if result["status"] == "falha_gerador":
-            label = "falha_gerador"
+        if result["status"] in {"falha_gerador", "citacao_invalida"}:
+            label = result["status"]
         elif result["status"] == "evidencia_insuficiente":
             label = "abstencao_correta" if item["id"] is None else "abstencao_indevida"
         elif item["id"] is None:

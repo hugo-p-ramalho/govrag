@@ -1,5 +1,8 @@
 from hashlib import sha256
 import os
+import json
+from tempfile import TemporaryDirectory
+from urllib.request import HTTPRedirectHandler
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -7,6 +10,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from api import create_app
+from cliente import consultar
 
 ROOT = Path(__file__).resolve().parent
 
@@ -30,6 +34,34 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(outside.json(), {"status": "evidencia_insuficiente"})
             self.assertEqual(client.post(endpoint, headers=headers,
                                          json={"pergunta": " "}).status_code, 422)
+
+    def test_acervo_unicode_separators(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "acervo.jsonl"
+            doc = dict(id="manual", title="Manual", source="local",
+                       text="Prazo de rastreamento.\u2028Código de rastreio disponível.")
+            path.write_text(json.dumps(doc, ensure_ascii=False) + "\n", encoding="utf-8")
+            with TestClient(create_app(path, limiar=0)) as client:
+                response = client.post("/v1/consultas", json={"pergunta": "código de rastreio"})
+                self.assertEqual(response.json()["fonte"]["id"], "manual")
+
+    def test_invalid_generator_citation_is_http_error(self):
+        with patch("api.Ollama", return_value=lambda *_: '{"trecho":99,"citacao":"inválido"}'):
+            with TestClient(create_app(ROOT / "acervo-exemplo.jsonl", limiar=0,
+                                       modelo="teste")) as client:
+                self.assertEqual(client.post("/v1/consultas",
+                                             json={"pergunta": "código de rastreio"}).status_code, 502)
+
+    def test_api_key_is_not_copied_to_redirect(self):
+        with patch("cliente.urlopen") as opener:
+            opener.return_value.__enter__.return_value.read.return_value = b"{}"
+            consultar("http://127.0.0.1", "Pergunta", "test-key")
+            request = opener.call_args.args[0]
+            self.assertEqual(request.get_header("X-api-key"), "test-key")
+            redirected = HTTPRedirectHandler().redirect_request(
+                request, None, 302, "Found", {}, "https://example.com"
+            )
+            self.assertIsNone(redirected.get_header("X-api-key"))
 
     def test_required_key(self):
         with patch.dict(os.environ, {"GOVRAG_REQUIRE_KEY": "1"}):

@@ -7,10 +7,10 @@ from urllib.request import Request, urlopen
 
 def consultar(base, pergunta, chave=None, timeout=65):
     headers = {"Content-Type": "application/json"}
-    if chave:
-        headers["X-API-Key"] = chave
     request = Request(base.rstrip("/") + "/v1/consultas", headers=headers,
                       data=json.dumps({"pergunta": pergunta}).encode("utf-8"))
+    if chave:
+        request.add_unredirected_header("X-API-Key", chave)
     with urlopen(request, timeout=timeout) as response:
         return json.load(response)
 

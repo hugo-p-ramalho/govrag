@@ -18,7 +18,7 @@ Passe outro arquivo UTF-8 JSONL à CLI ou importe `Search` e `read_jsonl`. Cada 
 
 Em oito perguntas de desenvolvimento com um artigo anotado, o artigo apareceu em primeiro em seis e entre os cinco primeiros em oito. O MRR@5 foi 0,875. Em quatro perguntas fora do escopo, a busca retornou lista vazia em três. A amostra é pequena e serve para desenvolvimento. O resultado por artigo não garante que o trecho recuperado responda à pergunta.
 
-O sistema retorna trechos e ainda não gera respostas. Consulte a fonte antes de aplicar uma interpretação jurídica. A avaliação independente e a comparação semântica ficam para a fase 2.
+O sistema retorna trechos e ainda não gera respostas. Consulte a fonte antes de aplicar uma interpretação jurídica. A comparação semântica está na etapa 2.
 
 ## Etapa 2 | Comparação de recuperação
 
@@ -49,7 +49,7 @@ O modo padrão retorna um trecho literal com identificação da fonte. Em dez pe
 
 Para usar outro acervo, importe answer e Search ou informe seu JSONL por CLI. Reavalie o limiar antes de reutilizar. As citações literais ajudam a auditar a saída, mas o teste de literalidade não garante relevância.
 
-O adaptador opcional Ollama usa um modelo instalado localmente, com temperatura zero. Sem busca, exporta texto sem verificação para revisão manual. Com busca, só aceita trechos literais das evidências enviadas. Execute `python avaliar_respostas.py --ollama NOME_DO_MODELO` para produzir respostas pareadas nas mesmas perguntas. Revise a fidelidade e a completude da condição sem busca manualmente. O adaptador foi coberto com um gerador simulado. Não havia servidor ou modelo Ollama instalado e a comparação real com LLM permanece pendente.
+O adaptador opcional Ollama usa um modelo instalado localmente, com temperatura zero. Sem busca, exporta texto sem verificação para revisão manual. Com busca, só aceita trechos literais das evidências enviadas. Execute `python avaliar_respostas.py --ollama NOME_DO_MODELO` para produzir respostas pareadas nas mesmas perguntas. Revise a fidelidade e a completude da condição sem busca manualmente. O adaptador foi coberto com um gerador simulado. O experimento posterior com Qwen local está documentado abaixo.
 
 ## Etapa 4 | Integrar ao seu projeto
 
@@ -63,9 +63,9 @@ python -m uvicorn api:create_app --factory --host 127.0.0.1
 python cliente.py "Quem deve indicar o encarregado pelo tratamento?"
 ```
 
-O cliente roda em outro terminal. A documentação OpenAPI fica em http://127.0.0.1:8000/docs. A rota POST /v1/consultas recebe JSON com o campo pergunta. A resposta tem status citacao com texto e fonte, ou evidencia_insuficiente. Chave inválida retorna 401, entrada inválida retorna 422 e indisponibilidade do gerador retorna 503. Outro aplicativo pode importar consultar de cliente.py ou chamar o endpoint diretamente.
+O cliente roda em outro terminal. A documentação OpenAPI fica em http://127.0.0.1:8000/docs. A rota POST /v1/consultas recebe JSON com o campo pergunta. A resposta tem status citacao com texto e fonte, ou evidencia_insuficiente. Chave inválida retorna 401, entrada inválida retorna 422, citação inválida do gerador retorna 502 e indisponibilidade do gerador retorna 503. Outro aplicativo pode importar consultar de cliente.py ou chamar o endpoint diretamente.
 
-Configure GOVRAG_ACERVO com um caminho para seu JSONL, e GOVRAG_LIMIAR com um limiar validado nesse acervo. O índice é montado no início do serviço. Reinicie para aplicar alterações. Para testar acervo-exemplo.jsonl, use limiar 0 e consulte “código de rastreio”. Para ativar Ollama, defina GOVRAG_OLLAMA_MODEL. A qualidade com um modelo real ainda não foi avaliada.
+Configure GOVRAG_ACERVO com um caminho para seu JSONL, e GOVRAG_LIMIAR com um limiar validado nesse acervo. O índice é montado no início do serviço. Reinicie para aplicar alterações. Para testar acervo-exemplo.jsonl, use limiar 0 e consulte “código de rastreio”. Para ativar Ollama, defina GOVRAG_OLLAMA_MODEL. O modo opcional espera Ollama no mesmo ambiente de rede da API. No Docker padrão, o loopback não alcança o Ollama no host.
 
 Configure GOVRAG_API_KEY em servidor e cliente. Defina GOVRAG_REQUIRE_KEY=1 para exigir a presença da chave ao iniciar. Use TLS e proteja o serviço inteiro com controle de acesso quando sair do loopback. Uma instância atende um único acervo e não oferece isolamento por usuário. Para dados privados, mantenha instâncias e acervos separados conforme as permissões da organização.
 
@@ -79,7 +79,7 @@ Com a API em execução, abra /painel/ para consultar o acervo. A página de ava
 
 [Ver captura da avaliação](docs/avaliacao.png).
 
-O Dockerfile empacota API, interface e acervo público. Use `docker build -t govrag .` e `docker run --rm -p 127.0.0.1:8000:8000 govrag`. O fluxo do GitHub Actions está preparado para executar testes quando houver repositório remoto. Validei a imagem local com um acervo montado e uma chamada autenticada.
+O Dockerfile empacota API, interface e acervo público. Use `docker build -t govrag .` e `docker run --rm -p 127.0.0.1:8000:8000 govrag`. O GitHub Actions roda testes e verifica a imagem Docker com consulta autenticada e painel. Validei a imagem local com um acervo montado e uma chamada autenticada.
 
 ## Filtro de relevância
 
@@ -118,3 +118,5 @@ Os oito casos de perguntas-contexto.jsonl passaram na reexecução após a corre
 ## Validação para uso em outro sistema
 
 [Veja as perguntas, métricas e critérios para adoção](docs/validacao-adocao.md). A integração foi testada com um segundo acervo público real, a documentação do módulo csv do Python. A avaliação da LGPD mostrou recusas indevidas que ainda exigem revisão antes do uso automatizado.
+
+Resultados do gerador publicados antes da revisão de qualidade mantêm a classificação histórica. As avaliações novas separam citação inválida, falha do gerador e abstenção. A checagem por artigo e expressão continua aproximada. Antes de uso decisório, faça revisão independente dos trechos e do domínio.

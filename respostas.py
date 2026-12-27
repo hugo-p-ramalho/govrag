@@ -107,11 +107,14 @@ def answer(index, question, min_score=6.176129092973108, generator=None, *, min_
     if hits:
         try:
             result = json.loads(generator(question, hits))
+            if result == {}:
+                return dict(status="evidencia_insuficiente")
             number, quote = result.get("trecho"), result.get("citacao")
             if (type(number) is int and 1 <= number <= len(hits)
                     and isinstance(quote, str) and len(quote.strip()) >= 20
                     and quote.strip() in hits[number - 1]["text"]):
                 return dict(status="citacao", citacao=quote.strip(), fonte=hits[number - 1])
+            return dict(status="citacao_invalida")
         except (ValueError, AttributeError, KeyError, TypeError, OSError):
             return dict(status="falha_gerador")
     return dict(status="evidencia_insuficiente")
