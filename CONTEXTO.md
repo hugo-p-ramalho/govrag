@@ -1,0 +1,11 @@
+# GovRAG
+
+Objetivo: consultar e avaliar evidências da LGPD com componentes reutilizáveis.
+
+Etapas 1 e 2 concluídas. comparar.py implementa LSA, RRF e avaliação com limiar por método. perguntas-teste.jsonl contém o teste reservado. resultados-fase2.json registra a comparação.
+
+Decisão: manter BM25 para a geração. Ainda retornou evidências para duas consultas fora do escopo. Não tratar recuperação como confirmação de resposta.
+
+Próxima etapa: implementar gerador local por interface configurável e comparar respostas com e sem recuperação. Criar conjunto novo para citar, verificar fidelidade e medir abstenção, pois o teste de recuperação já foi usado.
+
+Validação: testes unitários da etapa 1 e repetição das métricas da etapa 2 sem comparar latência. Saldo da janela de cinco horas indisponível.

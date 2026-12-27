@@ -1,0 +1,68 @@
+{
+  "bm25": {
+    "limiar": 6.176129092973108,
+    "sem_limiar": {
+      "top1": 4,
+      "top5": 8,
+      "mrr5": 0.7125,
+      "respondiveis": 8,
+      "fora_do_escopo": 4,
+      "abstencoes_corretas": 0,
+      "recusas_indevidas": 0
+    },
+    "com_limiar": {
+      "top1": 4,
+      "top5": 8,
+      "mrr5": 0.7125,
+      "respondiveis": 8,
+      "fora_do_escopo": 4,
+      "abstencoes_corretas": 2,
+      "recusas_indevidas": 0
+    },
+    "latencia_mediana_ms": 0.566
+  },
+  "lsa": {
+    "limiar": 0.0,
+    "sem_limiar": {
+      "top1": 3,
+      "top5": 7,
+      "mrr5": 0.6041666666666666,
+      "respondiveis": 8,
+      "fora_do_escopo": 4,
+      "abstencoes_corretas": 0,
+      "recusas_indevidas": 0
+    },
+    "com_limiar": {
+      "top1": 3,
+      "top5": 7,
+      "mrr5": 0.6041666666666666,
+      "respondiveis": 8,
+      "fora_do_escopo": 4,
+      "abstencoes_corretas": 0,
+      "recusas_indevidas": 0
+    },
+    "latencia_mediana_ms": 0.565
+  },
+  "hibrida": {
+    "limiar": 0.0,
+    "sem_limiar": {
+      "top1": 3,
+      "top5": 7,
+      "mrr5": 0.6041666666666666,
+      "respondiveis": 8,
+      "fora_do_escopo": 4,
+      "abstencoes_corretas": 0,
+      "recusas_indevidas": 0
+    },
+    "com_limiar": {
+      "top1": 3,
+      "top5": 7,
+      "mrr5": 0.6041666666666666,
+      "respondiveis": 8,
+      "fora_do_escopo": 4,
+      "abstencoes_corretas": 0,
+      "recusas_indevidas": 0
+    },
+    "latencia_mediana_ms": 1.239
+  }
+}
