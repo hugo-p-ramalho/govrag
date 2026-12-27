@@ -36,3 +36,17 @@ A comparação usa BM25, análise semântica latente (TF-IDF e SVD) e fusão por
 | Híbrido | 7/8 | 0,604 | 0/4 | 0/8 |
 
 Sem limiar, BM25 retornou trechos para as quatro perguntas fora do escopo. Mantemos BM25 para a próxima etapa. O resultado descreve uma amostra pequena e mede relevância por artigo. Ainda falta verificar se o trecho sustenta cada resposta. O escore não é uma probabilidade e o limiar precisa ser reavaliado ao trocar o acervo. As latências do relatório excluem a construção do índice e variam por máquina.
+
+## Etapa 3 | Respostas com evidência
+
+```sh
+python respostas.py lgpd.jsonl "Quem deve indicar o encarregado pelo tratamento?"
+python avaliar_respostas.py
+python -m unittest
+```
+
+O modo padrão retorna um trecho literal com identificação da fonte. Em dez perguntas novas, encontrou a evidência anotada em 6/6 consultas respondíveis e se absteve em 3/4 fora do acervo. A quarta recebeu um trecho irrelevante. O limiar vem da etapa 2. O teste verifica o artigo e uma expressão anotada, sem revisão humana independente.
+
+Para usar outro acervo, importe answer e Search ou informe seu JSONL por CLI. Reavalie o limiar antes de reutilizar. As citações literais ajudam a auditar a saída, mas o teste de literalidade não garante relevância.
+
+O adaptador opcional Ollama usa um modelo instalado localmente, com temperatura zero. Sem busca, exporta texto sem verificação para revisão manual. Com busca, só aceita trechos literais das evidências enviadas. Execute `python avaliar_respostas.py --ollama NOME_DO_MODELO` para produzir respostas pareadas nas mesmas perguntas. Revise a fidelidade e a completude da condição sem busca manualmente. O adaptador foi coberto com um gerador simulado. Não havia servidor ou modelo Ollama instalado e a comparação real com LLM permanece pendente.
