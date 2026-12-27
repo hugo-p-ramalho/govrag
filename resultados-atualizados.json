@@ -1,0 +1,132 @@
+{
+  "totais": {
+    "evidencia_esperada": 6,
+    "abstencao_correta": 4
+  },
+  "casos": [
+    {
+      "pergunta": "O consentimento precisa ser fornecido por escrito ou pode ser demonstrado por outro meio?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 8º O consentimento previsto no inciso I do art. 7º desta Lei deverá ser fornecido por escrito ou por outro meio que demonstre a manifestação de vontade do titular.",
+        "fonte": {
+          "id": "lgpd-art-8",
+          "title": "LGPD, art. 8",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 8º O consentimento previsto no inciso I do art. 7º desta Lei deverá ser fornecido por escrito ou por outro meio que demonstre a manifestação de vontade do titular.",
+          "passage": "1.1",
+          "score": 22.295987125955364
+        }
+      }
+    },
+    {
+      "pergunta": "Quando os dados anonimizados voltam a ser considerados dados pessoais?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 12. Os dados anonimizados não serão considerados dados pessoais para os fins desta Lei, salvo quando o processo de anonimização ao qual foram submetidos for revertido, utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido.",
+        "fonte": {
+          "id": "lgpd-art-12",
+          "title": "LGPD, art. 12",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 12. Os dados anonimizados não serão considerados dados pessoais para os fins desta Lei, salvo quando o processo de anonimização ao qual foram submetidos for revertido, utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido.",
+          "passage": "1.1",
+          "score": 14.035055134526544
+        }
+      }
+    },
+    {
+      "pergunta": "Quem pode determinar que o controlador elabore relatório de impacto?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 38. A autoridade nacional poderá determinar ao controlador que elabore relatório de impacto à proteção de dados pessoais, inclusive de dados sensíveis, referente a suas operações de tratamento de dados, nos termos de regulamento, observados os segredos comercial e industrial.",
+        "fonte": {
+          "id": "lgpd-art-38",
+          "title": "LGPD, art. 38",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 38. A autoridade nacional poderá determinar ao controlador que elabore relatório de impacto à proteção de dados pessoais, inclusive de dados sensíveis, referente a suas operações de tratamento de dados, nos termos de regulamento, observados os segredos comercial e industrial.",
+          "passage": "1.1",
+          "score": 17.401231017027694
+        }
+      }
+    },
+    {
+      "pergunta": "Quem deve indicar o encarregado pelo tratamento?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 41. O controlador deverá indicar encarregado pelo tratamento de dados pessoais.",
+        "fonte": {
+          "id": "lgpd-art-41",
+          "title": "LGPD, art. 41",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 41. O controlador deverá indicar encarregado pelo tratamento de dados pessoais.",
+          "passage": "1.1",
+          "score": 13.159548559547257
+        }
+      }
+    },
+    {
+      "pergunta": "Os agentes têm obrigação de garantir a segurança da informação mesmo depois do término do tratamento?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 47. Os agentes de tratamento ou qualquer outra pessoa que intervenha em uma das fases do tratamento obriga-se a garantir a segurança da informação prevista nesta Lei em relação aos dados pessoais, mesmo após o seu término.",
+        "fonte": {
+          "id": "lgpd-art-47",
+          "title": "LGPD, art. 47",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 47. Os agentes de tratamento ou qualquer outra pessoa que intervenha em uma das fases do tratamento obriga-se a garantir a segurança da informação prevista nesta Lei em relação aos dados pessoais, mesmo após o seu término.",
+          "passage": "1.1",
+          "score": 21.506150860517675
+        }
+      }
+    },
+    {
+      "pergunta": "Quais requisitos os sistemas utilizados para o tratamento de dados pessoais devem atender?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 49. Os sistemas utilizados para o tratamento de dados pessoais devem ser estruturados de forma a atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais previstos nesta Lei e às demais normas regulamentares.",
+        "fonte": {
+          "id": "lgpd-art-49",
+          "title": "LGPD, art. 49",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 49. Os sistemas utilizados para o tratamento de dados pessoais devem ser estruturados de forma a atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais previstos nesta Lei e às demais normas regulamentares.",
+          "passage": "1.1",
+          "score": 20.87511798144383
+        }
+      }
+    },
+    {
+      "pergunta": "Quanto custa registrar um domínio brasileiro na internet?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Por quanto tempo meu plano de saúde pode cobrar coparticipação?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Qual o calendário deste ano para a declaração de imposto de renda?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Qual o telefone do banco onde minha vizinha recebe o salário?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    }
+  ]
+}

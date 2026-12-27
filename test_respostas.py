@@ -23,5 +23,11 @@ class AnswerTest(unittest.TestCase):
             self.assertEqual(answer(self.index, "prazo", 0, lambda *_: json.dumps(cited)),
                              {"status": "evidencia_insuficiente"})
 
+    def test_low_coverage_abstains(self):
+        self.assertEqual(
+            answer(self.index, "prazo passaporte renovação consulado documentos", 0),
+            {"status": "evidencia_insuficiente"},
+        )
+
     def test_threshold(self):
         self.assertEqual(answer(self.index, "prazo", 100), {"status": "evidencia_insuficiente"})

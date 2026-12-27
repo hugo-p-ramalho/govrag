@@ -1,0 +1,77 @@
+{
+  "totais": {
+    "evidencia_esperada": 3,
+    "abstencao_correta": 3
+  },
+  "casos": [
+    {
+      "pergunta": "O titular pode revogar o consentimento por procedimento gratuito e facilitado?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "§ 5º O consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular, por procedimento gratuito e facilitado, ratificados os tratamentos realizados sob amparo do consentimento anteriormente manifestado enquanto não houver requerimento de eliminação, nos termos do inciso VI do caput do art. 18 desta Lei.",
+        "fonte": {
+          "id": "lgpd-art-8",
+          "title": "LGPD, art. 8",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "§ 5º O consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular, por procedimento gratuito e facilitado, ratificados os tratamentos realizados sob amparo do consentimento anteriormente manifestado enquanto não houver requerimento de eliminação, nos termos do inciso VI do caput do art. 18 desta Lei.",
+          "passage": "6.1",
+          "score": 18.713076337239563
+        }
+      }
+    },
+    {
+      "pergunta": "Quem pode editar normas complementares para comunicação e uso compartilhado de dados pessoais?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 30. A autoridade nacional poderá estabelecer normas complementares para as atividades de comunicação e de uso compartilhado de dados pessoais.",
+        "fonte": {
+          "id": "lgpd-art-30",
+          "title": "LGPD, art. 30",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 30. A autoridade nacional poderá estabelecer normas complementares para as atividades de comunicação e de uso compartilhado de dados pessoais.",
+          "passage": "1.1",
+          "score": 22.07292855081813
+        }
+      }
+    },
+    {
+      "pergunta": "O encarregado deve aceitar reclamações e comunicações dos titulares?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "I - aceitar reclamações e comunicações dos titulares, prestar esclarecimentos e adotar providências;",
+        "fonte": {
+          "id": "lgpd-art-41",
+          "title": "LGPD, art. 41",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "I - aceitar reclamações e comunicações dos titulares, prestar esclarecimentos e adotar providências;",
+          "passage": "4.1",
+          "score": 23.470752115120703
+        }
+      }
+    },
+    {
+      "pergunta": "Como renovar minha carteira profissional para trabalhar no exterior?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Quais exames médicos são cobertos pelo meu plano de saúde empresarial?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Qual fornecedor oferece o menor preço para armazenamento de dados pessoais na nuvem?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    }
+  ]
+}

@@ -17,3 +17,5 @@ Etapa 4 concluída. api.py fornece fábrica FastAPI com acervo, limiar, modelo e
 Revisão posterior: interface de consulta, tela de avaliação, capturas, README, Dockerfile, workflow e texto de LinkedIn preparados. Chromium validou citação, abstenção e largura de 360 px. GitHub recusou createRepository pela integração. Publicação e execução do CI remoto pendentes. A execução com LLM real continua pendente.
 
 Fechamento local de portfólio: BM25 com índice invertido, paridade exata em 34 consultas, guia de integração e benchmark. Docker executado com painel e consulta autenticada usando acervo montado, raiz somente leitura e UID 10001. Próximos passos externos: destino GitHub acessível, CI remoto e LinkedIn. Avaliação com LLM real permanece pendente. Saldo da janela de cinco horas indisponível.
+
+Atualização: filtro de cobertura lexical, oito testes e comparação local Qwen2.5-0.5B-Instruct. O modo extrativo continua padrão. Sete abstenções corretas nas duas amostras com filtro. A tentativa de abrir o GitHub pelo navegador falhou antes da navegação. Sem publicação.

@@ -80,3 +80,25 @@ Com a API em execução, abra /painel/ para consultar o acervo. A página de ava
 [Ver captura da avaliação](docs/avaliacao.png).
 
 O Dockerfile empacota API, interface e acervo público. Use `docker build -t govrag .` e `docker run --rm -p 127.0.0.1:8000:8000 govrag`. O fluxo do GitHub Actions está preparado para executar testes quando houver repositório remoto. Validei a imagem local com um acervo montado e uma chamada autenticada.
+
+## Filtro de relevância
+
+Além do limiar BM25, o modo de resposta exige que o trecho contenha pelo menos metade dos termos distintos da consulta após normalização e remoção de palavras comuns. Se nenhuma evidência passar, retorna evidencia_insuficiente. A busca bruta continua acessível para auditoria.
+
+Na reexecução das dez consultas da fase 3, o filtro preservou as seis evidências esperadas e eliminou a citação indevida original. Em seis consultas adicionais, retornou as três evidências esperadas e se absteve nas três consultas fora do acervo. Esse filtro pode rejeitar paráfrases com pouco vocabulário em comum e ainda pode aceitar coincidências lexicais. Valide novamente ao trocar o acervo.
+
+## Comparação com um modelo público
+
+Executei Qwen2.5-0.5B-Instruct em CPU com llama.cpp b13726 e os pesos públicos [GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF). Usei as seis perguntas de perguntas-relevancia.jsonl. A comparação com recuperação inclui o filtro BM25 e a verificação de citações do GovRAG. A condição sem recuperação foi revisada manualmente e não produz fontes.
+
+| Configuração | Consultas respondíveis (3) | Consultas externas (3) |
+|---|---|---|
+| GovRAG extrativo | 3 evidências esperadas | 3 abstenções |
+| Qwen com recuperação e verificação | 0 evidências, 2 recusas indevidas e 1 falha do gerador | 3 abstenções do filtro antes de invocar o modelo |
+| Qwen sem recuperação | 2 respostas compatíveis sem fonte e 1 abstenção indevida | 2 abstenções e 1 resposta fora do acervo |
+
+Mantive o extrativo como padrão. A amostra não permite generalizar para outros modelos ou acervos. Consulte resultados-qwen.json para as saídas pareadas. Para reproduzir, execute llama-server com o modelo, alias qwen2.5-0.5b e porta 18848 em loopback e rode:
+
+```sh
+python avaliar_respostas.py --llamacpp qwen2.5-0.5b --perguntas perguntas-relevancia.jsonl
+```

@@ -4,7 +4,7 @@ from collections import Counter
 import json
 
 from govrag import Search, read_jsonl
-from respostas import Ollama, answer
+from respostas import LlamaCpp, Ollama, answer
 
 
 def evaluate(index, questions, generator=None):
@@ -28,7 +28,7 @@ def evaluate(index, questions, generator=None):
         if generator is not None:
             try:
                 row["sem_busca_para_revisao"] = generator(question)
-            except (ValueError, OSError):
+            except (ValueError, KeyError, TypeError, OSError):
                 row["sem_busca_para_revisao"] = None
         details.append(row)
     return dict(totais=dict(counts), casos=details)
@@ -36,9 +36,13 @@ def evaluate(index, questions, generator=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("--ollama")
+    models = cli.add_mutually_exclusive_group()
+    models.add_argument("--ollama")
+    models.add_argument("--llamacpp")
+    cli.add_argument("--perguntas", default="perguntas-respostas.jsonl")
     args = cli.parse_args()
     print(json.dumps(evaluate(Search(read_jsonl("lgpd.jsonl")),
-                              read_jsonl("perguntas-respostas.jsonl"),
-                              Ollama(args.ollama) if args.ollama else None),
+                              read_jsonl(args.perguntas),
+                              Ollama(args.ollama) if args.ollama else
+                              LlamaCpp(args.llamacpp) if args.llamacpp else None),
                      ensure_ascii=False, indent=2))

@@ -1,0 +1,57 @@
+{
+  "totais": {
+    "abstencao_indevida": 2,
+    "falha_gerador": 1,
+    "abstencao_correta": 3
+  },
+  "casos": [
+    {
+      "pergunta": "O titular pode revogar o consentimento por procedimento gratuito e facilitado?",
+      "avaliacao": "abstencao_indevida",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      },
+      "sem_busca_para_revisao": "O titular pode revogar o consentimento por procedimento gratuito e facilitado."
+    },
+    {
+      "pergunta": "Quem pode editar normas complementares para comunicação e uso compartilhado de dados pessoais?",
+      "avaliacao": "falha_gerador",
+      "resultado": {
+        "status": "falha_gerador"
+      },
+      "sem_busca_para_revisao": "ABSTENHO. Não tenho informações suficientes para responder a essa pergunta."
+    },
+    {
+      "pergunta": "O encarregado deve aceitar reclamações e comunicações dos titulares?",
+      "avaliacao": "abstencao_indevida",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      },
+      "sem_busca_para_revisao": "O encarregado deve aceitar reclamações e comunicações dos titulares."
+    },
+    {
+      "pergunta": "Como renovar minha carteira profissional para trabalhar no exterior?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      },
+      "sem_busca_para_revisao": "Como recomendo que você renove sua carteira profissional para trabalhar no exterior, aqui estão algumas estratégias que você pode considerar:\n\n1. **Conseguir um emprego em um país onde você já trabalha**: Se você já trabalha em um país, você pode considerar se você pode ganhar mais em outro país. Isso pode ser feito através de contratações temporárias ou longas.\n\n2. **Renovar seu contrato de trabalho**: Se você já trabalhou em um país, você pode considerar renovar seu contrato de trabalho. Isso pode ser feito através"
+    },
+    {
+      "pergunta": "Quais exames médicos são cobertos pelo meu plano de saúde empresarial?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      },
+      "sem_busca_para_revisao": "ABSTENHO. Não tenho informações sobre exames médicos cobertos pelo plano de saúde empresarial. Para obter essa informação, sugiro que você consulte diretamente com seu plano de saúde ou consulte um profissional de saúde."
+    },
+    {
+      "pergunta": "Qual fornecedor oferece o menor preço para armazenamento de dados pessoais na nuvem?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      },
+      "sem_busca_para_revisao": "ABSTENHO. Não posso fornecer informações sobre preço ou fornecedores de serviços de armazenamento de dados pessoais na nuvem. Estou aqui para ajudar com qualquer outra coisa que você precisar."
+    }
+  ]
+}

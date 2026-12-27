@@ -3,7 +3,7 @@ import argparse
 import json
 from urllib.request import ProxyHandler, Request, build_opener
 
-from govrag import Search, read_jsonl
+from govrag import Search, read_jsonl, tokens
 
 
 class Ollama:
@@ -24,9 +24,12 @@ class Ollama:
             evidence = [dict(trecho=i, texto=hit["text"]) for i, hit in enumerate(hits, 1)]
         prompt = instruction + "\n" + json.dumps(
             {"pergunta": question, "evidencias": evidence}, ensure_ascii=False)
+        return self.generate(prompt, hits is not None)
+
+    def generate(self, prompt, constrained):
         body = dict(model=self.model, prompt=prompt, stream=False,
                     options=dict(temperature=0, seed=42, num_predict=360))
-        if hits is not None:
+        if constrained:
             body["format"] = "json"
         request = Request(self.url, data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"})
@@ -34,8 +37,31 @@ class Ollama:
             return json.load(response)["response"]
 
 
+class LlamaCpp(Ollama):
+    """Adaptador do servidor local compatível com Chat Completions."""
+    def __init__(self, model, port=18848):
+        self.model = model
+        self.url = f"http://127.0.0.1:{int(port)}/v1/chat/completions"
+
+    def generate(self, prompt, constrained):
+        body = dict(model=self.model, messages=[dict(role="user", content=prompt)],
+                    temperature=0, seed=42, max_tokens=128)
+        if constrained:
+            body["response_format"] = {"type": "json_object"}
+        request = Request(self.url, data=json.dumps(body).encode(),
+                          headers={"Content-Type": "application/json"})
+        with build_opener(ProxyHandler({})).open(request, timeout=60) as response:
+            return json.load(response)["choices"][0]["message"]["content"]
+
+
 def answer(index, question, min_score=6.176129092973108, generator=None):
-    hits = index.search(question, k=5, min_score=min_score)
+    terms = set(tokens(question))
+    if not terms:
+        return dict(status="evidencia_insuficiente")
+    hits = [
+        hit for hit in index.search(question, k=5, min_score=min_score)
+        if len(terms.intersection(tokens(hit["text"]))) / len(terms) >= .5
+    ]
     if hits and generator is None:
         return dict(status="citacao", citacao=hits[0]["text"], fonte=hits[0])
     if hits:
@@ -46,7 +72,7 @@ def answer(index, question, min_score=6.176129092973108, generator=None):
                     and isinstance(quote, str) and len(quote.strip()) >= 20
                     and quote.strip() in hits[number - 1]["text"]):
                 return dict(status="citacao", citacao=quote.strip(), fonte=hits[number - 1])
-        except (ValueError, AttributeError, OSError):
+        except (ValueError, AttributeError, KeyError, TypeError, OSError):
             return dict(status="falha_gerador")
     return dict(status="evidencia_insuficiente")
 
