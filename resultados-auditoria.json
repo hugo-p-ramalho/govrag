@@ -1,0 +1,100 @@
+{
+  "totais": {
+    "evidencia_esperada": 4,
+    "abstencao_correta": 4
+  },
+  "casos": [
+    {
+      "pergunta": "O titular pode pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "IV - anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com o disposto nesta Lei;",
+        "fonte": {
+          "id": "lgpd-art-18",
+          "title": "LGPD, art. 18",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "IV - anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com o disposto nesta Lei;",
+          "passage": "5.1",
+          "score": 22.036071907300116
+        }
+      }
+    },
+    {
+      "pergunta": "A autoridade nacional pode exigir a publicação de relatórios de impacto de agentes do Poder Público?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 32. A autoridade nacional poderá solicitar a agentes do Poder Público a publicação de relatórios de impacto à proteção de dados pessoais e sugerir a adoção de padrões e de boas práticas para os tratamentos de dados pessoais pelo Poder Público.",
+        "fonte": {
+          "id": "lgpd-art-32",
+          "title": "LGPD, art. 32",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 32. A autoridade nacional poderá solicitar a agentes do Poder Público a publicação de relatórios de impacto à proteção de dados pessoais e sugerir a adoção de padrões e de boas práticas para os tratamentos de dados pessoais pelo Poder Público.",
+          "passage": "1.1",
+          "score": 26.097711839339812
+        }
+      }
+    },
+    {
+      "pergunta": "De quem é a responsabilidade de comunicar incidente de segurança que possa acarretar risco ou dano relevante?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 48. O controlador deverá comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares.",
+        "fonte": {
+          "id": "lgpd-art-48",
+          "title": "LGPD, art. 48",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 48. O controlador deverá comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares.",
+          "passage": "1.1",
+          "score": 35.89027211847592
+        }
+      }
+    },
+    {
+      "pergunta": "A portabilidade de dados inclui dados que já foram anonimizados pelo controlador?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "§ 7º A portabilidade dos dados pessoais a que se refere o inciso V do caput deste artigo não inclui dados que já tenham sido anonimizados pelo controlador.",
+        "fonte": {
+          "id": "lgpd-art-18",
+          "title": "LGPD, art. 18",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "§ 7º A portabilidade dos dados pessoais a que se refere o inciso V do caput deste artigo não inclui dados que já tenham sido anonimizados pelo controlador.",
+          "passage": "19.1",
+          "score": 23.721495380544212
+        }
+      }
+    },
+    {
+      "pergunta": "Quantos reais devo pagar pela minha multa de trânsito aplicada na semana passada?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Qual o prazo de garantia de um celular comprado pela internet?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Em qual unidade posso obter cópia do meu prontuário médico?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Qual a alíquota de imposto municipal sobre prestação de serviços de proteção de dados?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    }
+  ]
+}

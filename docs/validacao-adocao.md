@@ -23,3 +23,13 @@ O cliente Python confirmou duas citações esperadas e uma abstenção. Repetimo
 ## Decisão de adoção
 
 A integração técnica está validada. O uso recomendado é um piloto de consulta documental com revisão humana, sem automatizar decisões a partir da citação. Trate evidencia_insuficiente como resultado normal. Encaminhe consultas ambíguas, pedidos sobre casos individuais e decisões jurídicas para revisão. Antes de usar o acervo de outro sistema, execute um conjunto reservado desse domínio, revise as citações com o responsável pelo conteúdo e teste o ambiente de implantação.
+
+## Lote adicional
+
+Depois das correções de integração, testamos oito consultas adicionais da LGPD sem ajustar a busca. As quatro consultas respondíveis retornaram a evidência anotada. Nas outras quatro, houve abstenção. O conjunto anterior de diagnóstico continua registrando três recusas indevidas. Esta checagem local mede concordância com a anotação, sem substituir revisão jurídica independente.
+
+```sh
+python avaliar_respostas.py --perguntas perguntas-auditoria.jsonl
+```
+
+[Ver casos e respostas](../resultados-auditoria.json).

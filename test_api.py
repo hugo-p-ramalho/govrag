@@ -35,6 +35,22 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(client.post(endpoint, headers=headers,
                                          json={"pergunta": " "}).status_code, 422)
 
+    def test_client_exposes_corpus_version_on_request(self):
+        with patch("cliente.urlopen") as opener:
+            http = opener.return_value.__enter__.return_value
+            http.read.return_value = b'{"status":"evidencia_insuficiente"}'
+            http.headers = {"X-GovRAG-Corpus-Version": "abc"}
+            self.assertNotIn("versao_acervo", consultar("http://127.0.0.1", "Pergunta"))
+            result = consultar("http://127.0.0.1", "Pergunta", incluir_versao=True)
+            self.assertEqual(result["versao_acervo"], "abc")
+
+    def test_invalid_jsonl_identifies_line(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "acervo.jsonl"
+            path.write_text("\n[1,2]\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "linha 2"):
+                create_app(path, limiar=0)
+
     def test_acervo_unicode_separators(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "acervo.jsonl"

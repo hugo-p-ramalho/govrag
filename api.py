@@ -1,8 +1,6 @@
 """API local de consulta a um acervo configurado pelo operador."""
 from hashlib import sha256
 from hmac import compare_digest
-import io
-import json
 import math
 import os
 from pathlib import Path
@@ -14,7 +12,7 @@ from fastapi.security import APIKeyHeader
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 
-from govrag import Search
+from govrag import Search, decode_jsonl
 from respostas import Ollama, answer
 
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +50,7 @@ def create_app(acervo=None, limiar=None, chave=None, modelo=None):
     generator = Ollama(selected) if selected else None
     raw = path.read_bytes()
     version = sha256(raw).hexdigest()
-    index = Search(json.loads(line) for line in io.StringIO(raw.decode('utf-8-sig')) if line.strip())
+    index = Search(decode_jsonl(raw))
     app = FastAPI(title="GovRAG", version="1.0.0")
 
     def authorize(key: str | None = Security(KEY_HEADER)):
@@ -70,6 +68,7 @@ def create_app(acervo=None, limiar=None, chave=None, modelo=None):
               }}})
     def query(body: Question, response: HTTPResponse):
         response.headers["X-GovRAG-Corpus-Version"] = version
+        response.headers["Cache-Control"] = "no-store"
         result = answer(index, body.pergunta, min_score=limiar, generator=generator)
         if result["status"] == "falha_gerador":
             raise HTTPException(503, "Gerador local indisponível")

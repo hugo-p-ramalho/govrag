@@ -1,6 +1,7 @@
 """Busca lexical com citações, executável localmente ou importável."""
 import argparse
 from collections import Counter, defaultdict
+import io
 import json
 import math
 from pathlib import Path
@@ -69,9 +70,22 @@ class Search:
         return sorted(best.values(), key=lambda hit: (-hit["score"], hit["id"]))[:k]
 
 
+def decode_jsonl(raw):
+    with io.StringIO(raw.decode("utf-8-sig"), newline=None) as source:
+        for number, line in enumerate(source, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"JSON inválido na linha {number}") from exc
+            if not isinstance(row, dict):
+                raise ValueError(f"Esperado objeto JSON na linha {number}")
+            yield row
+
+
 def read_jsonl(path):
-    with Path(path).open(encoding="utf-8") as source:
-        return [json.loads(line) for line in source if line.strip()]
+    return list(decode_jsonl(Path(path).read_bytes()))
 
 
 if __name__ == "__main__":

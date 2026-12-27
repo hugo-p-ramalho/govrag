@@ -51,3 +51,5 @@ Medições sequenciais sobre 81 artigos com perguntas repetidas. O tempo de inic
 Use `python importar_acervo.py exemplos/entregas.md` para validar e pré-visualizar até cinco trechos. Acrescente `--saida meu-acervo.jsonl` para salvar. Cada arquivo gera um documento. Use nomes base distintos e UTF-8. O título e o identificador vêm do nome base. A conversão preserva o Markdown como texto e usa a mesma segmentação da busca.
 
 A rota de consulta inclui o cabeçalho X-GovRAG-Corpus-Version com o SHA-256 do JSONL carregado. Ele também acompanha respostas de abstenção bem-sucedidas. Registre esse identificador junto da citação para rastrear a versão do acervo. O formato do corpo JSON continua igual.
+
+O cliente Python pode devolver a versão do acervo com `consultar(url, pergunta, chave=chave, incluir_versao=True)`. Nesse modo, o resultado inclui versao_acervo. O padrão preserva o formato anterior. As consultas bem-sucedidas incluem Cache-Control: no-store. A API e a CLI compartilham o leitor de acervos e identificam a linha em caso de JSON inválido ou registro que não seja um objeto.

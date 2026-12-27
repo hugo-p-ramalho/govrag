@@ -16,6 +16,7 @@ jobs:
       - run: python -m pip install -r requirements-api.txt httpx==0.28.1
       - run: python -m unittest
       - run: python avaliar_respostas.py | diff - resultados-atualizados.json
+      - run: python avaliar_respostas.py --perguntas perguntas-auditoria.jsonl | diff - resultados-auditoria.json
       - run: node --check web/app.js
       - run: docker build -t govrag-ci .
       - run: |
