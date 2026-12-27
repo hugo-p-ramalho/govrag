@@ -11,3 +11,5 @@ Próxima etapa: implementar gerador local por interface configurável e comparar
 Validação: testes unitários da etapa 1 e repetição das métricas da etapa 2 sem comparar latência. Saldo da janela de cinco horas indisponível.
 
 Etapa 3 concluída para modo extrativo. respostas.py expõe answer e um adaptador Ollama em loopback. avaliar_respostas.py registra evidências e exporta saídas pareadas quando há modelo instalado. Cinco testes passaram. A base de avaliação nova tem seis perguntas respondíveis e quatro externas. Seis citações esperadas, três abstenções corretas e uma citação indevida. Não foi executada inferência com um LLM real. Próxima etapa: API reutilizável, cliente Python, teste HTTP e documentação de execução. Saldo da janela de cinco horas continua indisponível.
+
+Etapa 4 concluída. api.py fornece fábrica FastAPI com acervo, limiar, modelo e chave configuráveis. cliente.py oferece integração HTTP sem dependências. Sete testes passaram. Servidor local e cliente testados ponta a ponta com acervo sintético e chave. Empacotamento local. Comparação gerativa real e publicação externa pendentes.

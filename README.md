@@ -5,7 +5,7 @@ Busca trechos da LGPD com artigo, identificador de trecho e fonte oficial. Esta 
 ```sh
 python govrag.py lgpd.jsonl "Quais sanções incluem advertência e multa simples?" -k 3
 python avaliar.py lgpd.jsonl perguntas.jsonl
-python -m unittest
+python -m unittest test_govrag test_respostas
 ```
 
 O acervo contém 81 artigos extraídos da [versão atualizada da LGPD na Câmara dos Deputados](https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html). Para atualizar, baixe o HTML oficial e passe-o a `python fontes.py fonte.html lgpd.jsonl`. Cada registro guarda o SHA-256 do HTML de origem para identificar a cópia usada. O extrator depende da estrutura da página. Ao atualizar, revise a redação, as notas legislativas e os trechos extraídos.
@@ -42,7 +42,7 @@ Sem limiar, BM25 retornou trechos para as quatro perguntas fora do escopo. Mante
 ```sh
 python respostas.py lgpd.jsonl "Quem deve indicar o encarregado pelo tratamento?"
 python avaliar_respostas.py
-python -m unittest
+python -m unittest test_govrag test_respostas
 ```
 
 O modo padrão retorna um trecho literal com identificação da fonte. Em dez perguntas novas, encontrou a evidência anotada em 6/6 consultas respondíveis e se absteve em 3/4 fora do acervo. A quarta recebeu um trecho irrelevante. O limiar vem da etapa 2. O teste verifica o artigo e uma expressão anotada, sem revisão humana independente.
@@ -50,3 +50,21 @@ O modo padrão retorna um trecho literal com identificação da fonte. Em dez pe
 Para usar outro acervo, importe answer e Search ou informe seu JSONL por CLI. Reavalie o limiar antes de reutilizar. As citações literais ajudam a auditar a saída, mas o teste de literalidade não garante relevância.
 
 O adaptador opcional Ollama usa um modelo instalado localmente, com temperatura zero. Sem busca, exporta texto sem verificação para revisão manual. Com busca, só aceita trechos literais das evidências enviadas. Execute `python avaliar_respostas.py --ollama NOME_DO_MODELO` para produzir respostas pareadas nas mesmas perguntas. Revise a fidelidade e a completude da condição sem busca manualmente. O adaptador foi coberto com um gerador simulado. Não havia servidor ou modelo Ollama instalado e a comparação real com LLM permanece pendente.
+
+## Etapa 4 | Integrar ao seu projeto
+
+Instale o servidor em um ambiente virtual Python 3.12 e inicie em loopback.
+
+```sh
+python -m pip install -r requirements-api.txt
+python -m uvicorn api:create_app --factory --host 127.0.0.1
+python cliente.py "Quem deve indicar o encarregado pelo tratamento?"
+```
+
+O cliente roda em outro terminal. A documentação OpenAPI fica em http://127.0.0.1:8000/docs. A rota POST /v1/consultas recebe JSON com o campo pergunta. A resposta tem status citacao com texto e fonte, ou evidencia_insuficiente. Chave inválida retorna 401, entrada inválida retorna 422 e indisponibilidade do gerador retorna 503. Outro aplicativo pode importar consultar de cliente.py ou chamar o endpoint diretamente.
+
+Configure GOVRAG_ACERVO com um caminho para seu JSONL, e GOVRAG_LIMIAR com um limiar validado nesse acervo. O índice é montado no início do serviço. Reinicie para aplicar alterações. Para testar acervo-exemplo.jsonl, use limiar 0 e consulte “código de rastreio”. Para ativar Ollama, defina GOVRAG_OLLAMA_MODEL. A qualidade com um modelo real ainda não foi avaliada.
+
+Configure GOVRAG_API_KEY em servidor e cliente. Defina GOVRAG_REQUIRE_KEY=1 para exigir a presença da chave ao iniciar. Use TLS e proteja o serviço inteiro com controle de acesso quando sair do loopback. Uma instância atende um único acervo e não oferece isolamento por usuário. Para dados privados, mantenha instâncias e acervos separados conforme as permissões da organização.
+
+Para rodar os testes, instale também `httpx==0.28.1` e execute `python -m unittest`. O teste de integração verifica resposta com fonte, abstenção, entrada inválida e acesso por chave. A avaliação semântica opcional continua em requirements.txt.
