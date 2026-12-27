@@ -15,3 +15,5 @@ Etapa 3 concluída para modo extrativo. respostas.py expõe answer e um adaptado
 Etapa 4 concluída. api.py fornece fábrica FastAPI com acervo, limiar, modelo e chave configuráveis. cliente.py oferece integração HTTP sem dependências. Sete testes passaram. Servidor local e cliente testados ponta a ponta com acervo sintético e chave. Empacotamento local. Comparação gerativa real e publicação externa pendentes.
 
 Revisão posterior: interface de consulta, tela de avaliação, capturas, README, Dockerfile, workflow e texto de LinkedIn preparados. Chromium validou citação, abstenção e largura de 360 px. GitHub recusou createRepository pela integração. Publicação e execução do CI remoto pendentes. A execução com LLM real continua pendente.
+
+Fechamento local de portfólio: BM25 com índice invertido, paridade exata em 34 consultas, guia de integração e benchmark. Docker executado com painel e consulta autenticada usando acervo montado, raiz somente leitura e UID 10001. Próximos passos externos: destino GitHub acessível, CI remoto e LinkedIn. Avaliação com LLM real permanece pendente. Saldo da janela de cinco horas indisponível.

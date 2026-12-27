@@ -53,6 +53,8 @@ O adaptador opcional Ollama usa um modelo instalado localmente, com temperatura 
 
 ## Etapa 4 | Integrar ao seu projeto
 
+[Guia de integração com acervo próprio, exemplos HTTP e Python e benchmark](docs/integracao.md).
+
 Instale o servidor em um ambiente virtual Python 3.12 e inicie em loopback.
 
 ```sh
@@ -77,4 +79,4 @@ Com a API em execução, abra /painel/ para consultar o acervo. A página de ava
 
 [Ver captura da avaliação](docs/avaliacao.png).
 
-O Dockerfile empacota API, interface e acervo público. Use `docker build -t govrag .` e `docker run --rm -p 127.0.0.1:8000:8000 govrag`. O fluxo do GitHub Actions está preparado para executar testes quando houver repositório remoto. A execução do Dockerfile desta versão ainda não foi verificada.
+O Dockerfile empacota API, interface e acervo público. Use `docker build -t govrag .` e `docker run --rm -p 127.0.0.1:8000:8000 govrag`. O fluxo do GitHub Actions está preparado para executar testes quando houver repositório remoto. Validei a imagem local com um acervo montado e uma chamada autenticada.

@@ -1,6 +1,6 @@
 """Busca lexical com citações, executável localmente ou importável."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
@@ -37,21 +37,30 @@ class Search:
         if not self.passages:
             raise ValueError("Acervo sem trechos pesquisáveis")
         self.mean = sum(length for _, _, length in self.passages)/len(self.passages)
-        self.df = Counter(term for _, counts, _ in self.passages for term in counts)
+        postings = defaultdict(list)
+        for position, (_, counts, length) in enumerate(self.passages):
+            norm = 1.2 * (.25 + .75 * length / self.mean)
+            for term, count in counts.items():
+                postings[term].append((position, count, norm))
+        self.postings = dict(postings)
 
     def search(self, query, k=5, min_score=0):
         if k < 1 or min_score < 0:
             raise ValueError("k deve ser positivo e min_score não negativo")
-        terms = set(tokens(query))
+        scores = defaultdict(list)
         n = len(self.passages)
-        weights = {term: math.log1p((n-self.df[term]+0.5)/(self.df[term]+0.5))
-                   for term in terms if term in self.df}
+        for term in sorted(set(tokens(query))):
+            occurrences = self.postings.get(term, ())
+            df = len(occurrences)
+            weight = math.log1p((n - df + .5) / (df + .5))
+            for position, count, norm in occurrences:
+                scores[position].append(weight * 2.2 * count / (count + norm))
+
         best = {}
-        for hit, counts, length in self.passages:
-            norm = 1.2*(0.25+0.75*length/self.mean)
-            score = sum(weight * 2.2 * counts[t]/(counts[t]+norm)
-                        for t, weight in sorted(weights.items()) if t in counts)
-            if score > 0 and score >= min_score:
+        for position in sorted(scores):
+            score = sum(scores[position])
+            if score >= min_score:
+                hit = self.passages[position][0]
                 current = best.get(hit["id"])
                 if current is None or score > current["score"]:
                     best[hit["id"]] = dict(hit, score=score)
