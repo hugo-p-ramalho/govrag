@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from govrag import Search
+from govrag import Search, read_jsonl
 from respostas import answer
 
 
@@ -28,6 +28,16 @@ class AnswerTest(unittest.TestCase):
             answer(self.index, "prazo passaporte renovação consulado documentos", 0),
             {"status": "evidencia_insuficiente"},
         )
+
+    def test_context_regressions(self):
+        index = Search(read_jsonl("lgpd.jsonl"))
+        questions = read_jsonl("perguntas-contexto.jsonl")
+        answer_with_context = answer(index, questions[2]["pergunta"])
+        self.assertEqual(answer_with_context["fonte"]["id"], "lgpd-art-16")
+        self.assertIn("autorizada a conservação", answer_with_context["citacao"])
+        self.assertIn(questions[2]["evidencia"], answer_with_context["citacao"])
+        self.assertEqual(answer(index, questions[-1]["pergunta"]),
+                         {"status": "evidencia_insuficiente"})
 
     def test_threshold(self):
         self.assertEqual(answer(self.index, "prazo", 100), {"status": "evidencia_insuficiente"})

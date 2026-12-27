@@ -1,6 +1,7 @@
 """Geração extrativa com citações verificadas e adaptador local opcional."""
 import argparse
 import json
+import re
 from urllib.request import ProxyHandler, Request, build_opener
 
 from govrag import Search, read_jsonl, tokens
@@ -54,14 +55,47 @@ class LlamaCpp(Ollama):
             return json.load(response)["choices"][0]["message"]["content"]
 
 
-def answer(index, question, min_score=6.176129092973108, generator=None, *, min_coverage=.5):
+DEPENDENT_ACTION = re.compile(r"\b(?:(?:fazer|usar|aplicar)\s+(?:isso|isto|aquilo)|"
+                              r"(?:isso|isto|aquilo)\s+(?:é|eh)\s+permitido)\b")
+LIST_ITEM = re.compile(r"^(?:[IVXLCDM]+\s*[-–]|[a-z]\))\s+")
+
+
+def relevant_hits(index, question, min_score, min_coverage):
     terms = set(tokens(question))
-    if not terms:
-        return dict(status="evidencia_insuficiente")
-    hits = [
-        hit for hit in index.search(question, k=5, min_score=min_score)
-        if len(terms.intersection(tokens(hit["text"]))) / len(terms) >= min_coverage
-    ]
+    if not terms or DEPENDENT_ACTION.search(" ".join(question.casefold().split())):
+        return []
+
+    def coverage(text):
+        return len(terms.intersection(tokens(text))) / len(terms)
+
+    ranked = index.search(question, k=5, min_score=min_score)
+    hits = [hit for hit in ranked if coverage(hit["text"]) >= min_coverage]
+    if hits:
+        return hits
+
+    # An inciso may need the opening paragraph of its own article.
+    def roots(words):
+        return {word[:6] if len(word) >= 7 else word for word in words}
+
+    anchors = roots(terms)
+
+    def contextual_coverage(text):
+        return len(anchors.intersection(roots(tokens(text)))) / len(anchors)
+
+    candidates = []
+    for hit in ranked:
+        lead = index.opening.get(hit["id"])
+        if lead and lead["passage"] != hit["passage"] and LIST_ITEM.match(hit["text"]):
+            text = lead["text"] + "\n[…]\n" + hit["text"]
+            if (contextual_coverage(text) >= min_coverage
+                    and contextual_coverage(lead["text"]) >= .25):
+                candidates.append(dict(hit, text=text,
+                                       passage=lead["passage"] + " + " + hit["passage"]))
+    return sorted(candidates, key=lambda hit: (-contextual_coverage(hit["text"]), -hit["score"]))
+
+
+def answer(index, question, min_score=6.176129092973108, generator=None, *, min_coverage=.5):
+    hits = relevant_hits(index, question, min_score, min_coverage)
     if hits and generator is None:
         return dict(status="citacao", citacao=hits[0]["text"], fonte=hits[0])
     if hits:

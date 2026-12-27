@@ -108,3 +108,9 @@ python avaliar_respostas.py --llamacpp qwen2.5-0.5b --perguntas perguntas-releva
 No conjunto adicional perguntas-contexto.jsonl, o filtro padrão retornou 3/4 evidências esperadas e se absteve em 3/4 consultas sem resposta determinada. A consulta ambígua sobre “isso” recebeu uma citação indevida. Aumentar a cobertura lexical de 50% para 70% eliminou esse caso na amostra, mas reduziu as evidências corretas de 3/4 para 1/4. Mantivemos 50%. A regra de cobertura não substitui um verificador de relevância semântica.
 
 Reproduza com `python avaliar_respostas.py --perguntas perguntas-contexto.jsonl`. Para o comparativo, acrescente `--cobertura .7`.
+
+### Correção dos casos de contexto
+
+Perguntas que pedem para fazer, usar ou aplicar algo apontado apenas por “isso”, “isto” ou “aquilo” recebem abstenção. Quando a busca recupera um inciso ou alínea e nenhum trecho passa no filtro sozinho, o GovRAG pode avaliar o item junto com a abertura do mesmo artigo. Nesse caso, identifica ambos os trechos e marca a separação na citação. Esse caminho usa aproximação lexical por prefixos e exige apoio também na abertura do artigo.
+
+Os oito casos de perguntas-contexto.jsonl passaram na reexecução após a correção. Os conjuntos anteriores mantiveram seus resultados. Trata-se de uma validação de regressão sobre casos conhecidos. Ainda podem ocorrer erros em perguntas ambíguas ou paráfrases diferentes.

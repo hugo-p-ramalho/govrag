@@ -20,6 +20,7 @@ class Search:
     def __init__(self, documents):
         ids = set()
         self.passages = []
+        self.opening = {}
         for doc in documents:
             if any(not isinstance(doc.get(key), str) or not doc[key].strip()
                    for key in ("id", "title", "source", "text")) or doc["id"] in ids:
@@ -33,6 +34,7 @@ class Search:
                     if counts:
                         hit = {key: doc[key] for key in ("id", "title", "source")}
                         hit.update(text=excerpt, passage=f"{i}.{start//120+1}")
+                        self.opening.setdefault(doc["id"], hit)
                         self.passages.append((hit, counts, sum(counts.values())))
         if not self.passages:
             raise ValueError("Acervo sem trechos pesquisáveis")

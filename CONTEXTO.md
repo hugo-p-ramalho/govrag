@@ -21,3 +21,5 @@ Fechamento local de portfólio: BM25 com índice invertido, paridade exata em 34
 Atualização: filtro de cobertura lexical, oito testes e comparação local Qwen2.5-0.5B-Instruct. O modo extrativo continua padrão. Sete abstenções corretas nas duas amostras com filtro. A tentativa de abrir o GitHub pelo navegador falhou antes da navegação. Sem publicação.
 
 Adicionamos importação MD/TXT com prévia, versão SHA-256 no cabeçalho HTTP e avaliação de exceções e perguntas ambíguas. O filtro de 70% eliminou uma citação indevida e perdeu duas evidências na comparação, por isso mantivemos 50%. O GitHub recusou criar o repositório. CI remoto e LinkedIn pendentes.
+
+Correção local: perguntas com referência a ação não identificada agora se abstêm. Incisos podem recuperar a abertura do mesmo artigo quando ela fornece contexto lexical suficiente. O conjunto de contexto passou de 3 evidências esperadas e 3 abstenções corretas para 4 e 4. Conjuntos anteriores inalterados. Nenhuma tentativa de publicação.
