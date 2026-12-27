@@ -1,0 +1,7 @@
+{
+  "casos_distintos": 3,
+  "consultas": 120,
+  "clientes_concorrentes": 4,
+  "mediana_ms": 7.343,
+  "p95_ms": 19.982
+}

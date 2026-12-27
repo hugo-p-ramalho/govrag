@@ -57,12 +57,18 @@ class LlamaCpp(Ollama):
 
 DEPENDENT_ACTION = re.compile(r"\b(?:(?:fazer|usar|aplicar)\s+(?:isso|isto|aquilo)|"
                               r"(?:isso|isto|aquilo)\s+(?:é|eh)\s+permitido)\b")
+CASE_SPECIFIC_TIME = re.compile(r"\b(?:ontem|anteontem|hoje)\b", re.I)
+CASE_SPECIFIC_ACTION = re.compile(
+    r"\b(?:aplicad[ao]s?|recebid[ao]s?|emitid[ao]s?|enviad[ao]s?)\b", re.I
+)
 LIST_ITEM = re.compile(r"^(?:[IVXLCDM]+\s*[-–]|[a-z]\))\s+")
 
 
 def relevant_hits(index, question, min_score, min_coverage):
     terms = set(tokens(question))
-    if not terms or DEPENDENT_ACTION.search(" ".join(question.casefold().split())):
+    depends_on_case = CASE_SPECIFIC_TIME.search(question) and CASE_SPECIFIC_ACTION.search(question)
+    if (not terms or depends_on_case
+            or DEPENDENT_ACTION.search(" ".join(question.casefold().split()))):
         return []
 
     def coverage(text):

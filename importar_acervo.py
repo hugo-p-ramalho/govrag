@@ -1,6 +1,7 @@
 """Converte documentos locais em um acervo JSONL pesquisável."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 from govrag import Search
@@ -12,6 +13,9 @@ def import_documents(paths):
         if path.suffix.lower() not in {".md", ".txt"}:
             raise ValueError(f"Formato não aceito: {path.name}")
         text = path.read_text(encoding="utf-8-sig")
+        if path.suffix.lower() == ".txt":
+            text = "\n".join(" ".join(block.split())
+                             for block in re.split(r"\n[ \t]*\n", text) if block.strip())
         documents.append(dict(id=path.stem, title=path.stem, source=path.name, text=text))
     return documents, Search(documents)
 

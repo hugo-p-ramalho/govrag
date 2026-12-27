@@ -114,3 +114,7 @@ Reproduza com `python avaliar_respostas.py --perguntas perguntas-contexto.jsonl`
 Perguntas que pedem para fazer, usar ou aplicar algo apontado apenas por “isso”, “isto” ou “aquilo” recebem abstenção. Quando a busca recupera um inciso ou alínea e nenhum trecho passa no filtro sozinho, o GovRAG pode avaliar o item junto com a abertura do mesmo artigo. Nesse caso, identifica ambos os trechos e marca a separação na citação. Esse caminho usa aproximação lexical por prefixos e exige apoio também na abertura do artigo.
 
 Os oito casos de perguntas-contexto.jsonl passaram na reexecução após a correção. Os conjuntos anteriores mantiveram seus resultados. Trata-se de uma validação de regressão sobre casos conhecidos. Ainda podem ocorrer erros em perguntas ambíguas ou paráfrases diferentes.
+
+## Validação para uso em outro sistema
+
+[Veja as perguntas, métricas e critérios para adoção](docs/validacao-adocao.md). A integração foi testada com um segundo acervo público real, a documentação do módulo csv do Python. A avaliação da LGPD mostrou recusas indevidas que ainda exigem revisão antes do uso automatizado.

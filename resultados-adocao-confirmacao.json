@@ -1,0 +1,100 @@
+{
+  "totais": {
+    "evidencia_esperada": 4,
+    "abstencao_correta": 4
+  },
+  "casos": [
+    {
+      "pergunta": "A aprovação da transferência internacional pode depender de cláusulas contratuais específicas?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "a) cláusulas contratuais específicas para determinada transferência;",
+        "fonte": {
+          "id": "lgpd-art-33",
+          "title": "LGPD, art. 33",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "a) cláusulas contratuais específicas para determinada transferência;",
+          "passage": "4.1",
+          "score": 22.623874933644398
+        }
+      }
+    },
+    {
+      "pergunta": "Qual a obrigação sobre segurança da informação após o término do tratamento?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 47. Os agentes de tratamento ou qualquer outra pessoa que intervenha em uma das fases do tratamento obriga-se a garantir a segurança da informação prevista nesta Lei em relação aos dados pessoais, mesmo após o seu término.",
+        "fonte": {
+          "id": "lgpd-art-47",
+          "title": "LGPD, art. 47",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 47. Os agentes de tratamento ou qualquer outra pessoa que intervenha em uma das fases do tratamento obriga-se a garantir a segurança da informação prevista nesta Lei em relação aos dados pessoais, mesmo após o seu término.",
+          "passage": "1.1",
+          "score": 14.344006235504356
+        }
+      }
+    },
+    {
+      "pergunta": "A lei exige que os sistemas sejam estruturados para atender requisitos de segurança e padrões de boas práticas?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 49. Os sistemas utilizados para o tratamento de dados pessoais devem ser estruturados de forma a atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais previstos nesta Lei e às demais normas regulamentares.",
+        "fonte": {
+          "id": "lgpd-art-49",
+          "title": "LGPD, art. 49",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 49. Os sistemas utilizados para o tratamento de dados pessoais devem ser estruturados de forma a atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais previstos nesta Lei e às demais normas regulamentares.",
+          "passage": "1.1",
+          "score": 28.620228837011418
+        }
+      }
+    },
+    {
+      "pergunta": "O consentimento previsto no inciso I do artigo 7 pode ser fornecido por escrito?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "Art. 8º O consentimento previsto no inciso I do art. 7º desta Lei deverá ser fornecido por escrito ou por outro meio que demonstre a manifestação de vontade do titular.",
+        "fonte": {
+          "id": "lgpd-art-8",
+          "title": "LGPD, art. 8",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "Art. 8º O consentimento previsto no inciso I do art. 7º desta Lei deverá ser fornecido por escrito ou por outro meio que demonstre a manifestação de vontade do titular.",
+          "passage": "1.1",
+          "score": 22.131586310177745
+        }
+      }
+    },
+    {
+      "pergunta": "Quantos dias tenho para pagar a multa recebida hoje da prefeitura?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Qual o telefone da pessoa que acessou meus dados bancários ontem?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Posso usar isso no meu aplicativo?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Como pedir o reembolso do frete de um produto entregue com atraso?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    }
+  ]
+}
