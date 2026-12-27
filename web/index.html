@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GovRAG | Consulta documental</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><span>GOVRAG</span><h1>Consulte o acervo com fontes</h1><p>Faça uma pergunta e veja o trecho recuperado, o documento e a fonte correspondente.</p></header>
+<div class="layout">
+<section>
+<h2>Sua consulta</h2>
+<form>
+<label for="question">Pergunta</label>
+<textarea id="question" maxlength="1000" required placeholder="Quem deve indicar o encarregado pelo tratamento?"></textarea>
+<label for="key">Chave da API (se exigida)</label>
+<input id="key" type="password" autocomplete="off">
+<button>Consultar acervo</button>
+</form>
+<button id="example" type="button">Usar exemplo da LGPD</button>
+</section>
+<section>
+<h2>Evidência recuperada</h2>
+<p id="status" role="status">Faça uma consulta para visualizar o resultado.</p>
+<div id="evidence" hidden>
+<h3 id="title"></h3>
+<blockquote id="quote"></blockquote>
+<p id="passage"></p>
+<a id="source" target="_blank" rel="noopener noreferrer" hidden>Abrir fonte</a>
+<p id="sourceText" hidden></p>
+</div>
+</section>
+</div>
+<footer>Consulta documental. Confirme o trecho na fonte antes de aplicar uma interpretação jurídica. <a href="avaliacao.html">Ver avaliação</a> · <a href="/docs">Documentação da API</a></footer>
+</main>
+<script src="app.js"></script>
+</html>

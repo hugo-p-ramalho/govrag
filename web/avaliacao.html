@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GovRAG | Avaliação</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><span>GOVRAG</span><h1>Como o GovRAG foi avaliado</h1><p>Experimentos de referência com o acervo público da LGPD.</p></header>
+<div class="layout">
+<section>
+<h2>Recuperação de artigos</h2>
+<p>Em oito perguntas reservadas, o artigo esperado apareceu entre os cinco primeiros em:</p>
+<ul><li>BM25 · 8/8</li><li>Semântica latente · 7/8</li><li>Busca híbrida · 7/8</li></ul>
+<p>O BM25 se absteve em duas de quatro perguntas fora do acervo com o limiar ajustado no desenvolvimento.</p>
+</section>
+<section>
+<h2>Respostas com citações</h2>
+<p>Em outro conjunto, o modo extrativo recuperou a evidência esperada em seis de seis perguntas. Em quatro consultas externas, se absteve três vezes e apresentou um trecho irrelevante uma vez.</p>
+<p>Os dados são de amostras pequenas. A comparação com LLM real segue pendente.</p>
+</section>
+</div>
+<footer><a href="./">Voltar à consulta</a> · <a href="/docs">Documentação da API</a></footer>
+</main>
+</html>

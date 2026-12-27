@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Security
 from fastapi.security import APIKeyHeader
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 
 from govrag import Search, read_jsonl
@@ -64,4 +65,5 @@ def create_app(acervo=None, limiar=None, chave=None, modelo=None):
             raise HTTPException(503, "Gerador local indisponível")
         return result
 
+    app.mount("/painel", StaticFiles(directory=ROOT / "web", html=True), name="painel")
     return app

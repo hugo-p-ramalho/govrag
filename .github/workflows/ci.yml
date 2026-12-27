@@ -1,0 +1,19 @@
+name: GovRAG CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-api.txt httpx==0.28.1
+      - run: python -m unittest
+      - run: python avaliar_respostas.py | diff - resultados-fase3.json
+      - run: node --check web/app.js

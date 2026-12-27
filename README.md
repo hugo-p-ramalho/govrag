@@ -68,3 +68,13 @@ Configure GOVRAG_ACERVO com um caminho para seu JSONL, e GOVRAG_LIMIAR com um li
 Configure GOVRAG_API_KEY em servidor e cliente. Defina GOVRAG_REQUIRE_KEY=1 para exigir a presença da chave ao iniciar. Use TLS e proteja o serviço inteiro com controle de acesso quando sair do loopback. Uma instância atende um único acervo e não oferece isolamento por usuário. Para dados privados, mantenha instâncias e acervos separados conforme as permissões da organização.
 
 Para rodar os testes, instale também `httpx==0.28.1` e execute `python -m unittest`. O teste de integração verifica resposta com fonte, abstenção, entrada inválida e acesso por chave. A avaliação semântica opcional continua em requirements.txt.
+
+## Demonstração visual
+
+Com a API em execução, abra /painel/ para consultar o acervo. A página de avaliação resume os experimentos. [Ver revisão e limites](docs/revisao.md).
+
+![Captura da consulta à LGPD com artigo e fonte](docs/consulta.png)
+
+[Ver captura da avaliação](docs/avaliacao.png).
+
+O Dockerfile empacota API, interface e acervo público. Use `docker build -t govrag .` e `docker run --rm -p 127.0.0.1:8000:8000 govrag`. O fluxo do GitHub Actions está preparado para executar testes quando houver repositório remoto. A execução do Dockerfile desta versão ainda não foi verificada.
