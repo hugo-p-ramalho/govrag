@@ -54,13 +54,13 @@ class LlamaCpp(Ollama):
             return json.load(response)["choices"][0]["message"]["content"]
 
 
-def answer(index, question, min_score=6.176129092973108, generator=None):
+def answer(index, question, min_score=6.176129092973108, generator=None, *, min_coverage=.5):
     terms = set(tokens(question))
     if not terms:
         return dict(status="evidencia_insuficiente")
     hits = [
         hit for hit in index.search(question, k=5, min_score=min_score)
-        if len(terms.intersection(tokens(hit["text"]))) / len(terms) >= .5
+        if len(terms.intersection(tokens(hit["text"]))) / len(terms) >= min_coverage
     ]
     if hits and generator is None:
         return dict(status="citacao", citacao=hits[0]["text"], fonte=hits[0])

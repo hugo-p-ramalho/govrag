@@ -102,3 +102,9 @@ Mantive o extrativo como padrão. A amostra não permite generalizar para outros
 ```sh
 python avaliar_respostas.py --llamacpp qwen2.5-0.5b --perguntas perguntas-relevancia.jsonl
 ```
+
+## Avaliação de contexto e ambiguidades
+
+No conjunto adicional perguntas-contexto.jsonl, o filtro padrão retornou 3/4 evidências esperadas e se absteve em 3/4 consultas sem resposta determinada. A consulta ambígua sobre “isso” recebeu uma citação indevida. Aumentar a cobertura lexical de 50% para 70% eliminou esse caso na amostra, mas reduziu as evidências corretas de 3/4 para 1/4. Mantivemos 50%. A regra de cobertura não substitui um verificador de relevância semântica.
+
+Reproduza com `python avaliar_respostas.py --perguntas perguntas-contexto.jsonl`. Para o comparativo, acrescente `--cobertura .7`.

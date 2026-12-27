@@ -1,3 +1,4 @@
+from hashlib import sha256
 import os
 from pathlib import Path
 import unittest
@@ -23,6 +24,8 @@ class ApiTest(unittest.TestCase):
             response = client.post(endpoint, headers=headers, json=question)
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json()["fonte"]["id"], "entregas")
+            self.assertEqual(response.headers["X-GovRAG-Corpus-Version"],
+                             sha256((ROOT / "acervo-exemplo.jsonl").read_bytes()).hexdigest())
             outside = client.post(endpoint, headers=headers, json={"pergunta": "fotossíntese"})
             self.assertEqual(outside.json(), {"status": "evidencia_insuficiente"})
             self.assertEqual(client.post(endpoint, headers=headers,

@@ -45,3 +45,9 @@ O índice invertido do BM25 guarda a lista de trechos de cada termo. A consulta 
 | API HTTP extrativa em loopback | 500 | 1,619 ms | 4,897 ms |
 
 Medições sequenciais sobre 81 artigos com perguntas repetidas. O tempo de inicialização, a rede externa, a concorrência e a geração por LLM ficaram fora do teste. Reproduza com benchmark.py. A opção --url mede HTTP e inclui a abertura de conexão por chamada.
+
+### Importação de Markdown ou texto
+
+Use `python importar_acervo.py exemplos/entregas.md` para validar e pré-visualizar até cinco trechos. Acrescente `--saida meu-acervo.jsonl` para salvar. Cada arquivo gera um documento. Use nomes base distintos e UTF-8. O título e o identificador vêm do nome base. A conversão preserva o Markdown como texto e usa a mesma segmentação da busca.
+
+A rota de consulta inclui o cabeçalho X-GovRAG-Corpus-Version com o SHA-256 do JSONL carregado. Ele também acompanha respostas de abstenção bem-sucedidas. Registre esse identificador junto da citação para rastrear a versão do acervo. O formato do corpo JSON continua igual.

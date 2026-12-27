@@ -7,11 +7,11 @@ from govrag import Search, read_jsonl
 from respostas import LlamaCpp, Ollama, answer
 
 
-def evaluate(index, questions, generator=None):
+def evaluate(index, questions, generator=None, *, min_coverage=.5):
     counts, details = Counter(), []
     for item in questions:
         question = item["pergunta"]
-        result = answer(index, question, generator=generator)
+        result = answer(index, question, generator=generator, min_coverage=min_coverage)
         if result["status"] == "falha_gerador":
             label = "falha_gerador"
         elif result["status"] == "evidencia_insuficiente":
@@ -39,10 +39,12 @@ if __name__ == "__main__":
     models = cli.add_mutually_exclusive_group()
     models.add_argument("--ollama")
     models.add_argument("--llamacpp")
+    cli.add_argument("--cobertura", type=float, default=.5)
     cli.add_argument("--perguntas", default="perguntas-respostas.jsonl")
     args = cli.parse_args()
     print(json.dumps(evaluate(Search(read_jsonl("lgpd.jsonl")),
                               read_jsonl(args.perguntas),
                               Ollama(args.ollama) if args.ollama else
-                              LlamaCpp(args.llamacpp) if args.llamacpp else None),
+                              LlamaCpp(args.llamacpp) if args.llamacpp else None,
+                              min_coverage=args.cobertura),
                      ensure_ascii=False, indent=2))

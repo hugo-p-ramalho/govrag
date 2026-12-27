@@ -1,0 +1,74 @@
+{
+  "totais": {
+    "abstencao_indevida": 3,
+    "evidencia_esperada": 1,
+    "abstencao_correta": 4
+  },
+  "casos": [
+    {
+      "pergunta": "A LGPD se aplica ao tratamento feito por pessoa natural para fins exclusivamente particulares e não econômicos?",
+      "avaliacao": "abstencao_indevida",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Quem tem de provar que o consentimento foi obtido em conformidade com a LGPD?",
+      "avaliacao": "abstencao_indevida",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Depois que o tratamento termina, os dados podem ser conservados para cumprir obrigação legal ou regulatória?",
+      "avaliacao": "abstencao_indevida",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "A multa simples tem teto de cinquenta milhões de reais por infração?",
+      "avaliacao": "evidencia_esperada",
+      "resultado": {
+        "status": "citacao",
+        "citacao": "II - multa simples, de até 2% (dois por cento) do faturamento da pessoa jurídica de direito privado, grupo ou conglomerado no Brasil no seu último exercício, excluídos os tributos, limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração;",
+        "fonte": {
+          "id": "lgpd-art-52",
+          "title": "LGPD, art. 52",
+          "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html",
+          "text": "II - multa simples, de até 2% (dois por cento) do faturamento da pessoa jurídica de direito privado, grupo ou conglomerado no Brasil no seu último exercício, excluídos os tributos, limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração;",
+          "passage": "3.1",
+          "score": 22.70733173612115
+        }
+      }
+    },
+    {
+      "pergunta": "Onde peço isso?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "A LGPD define o valor da multa de trânsito por dirigir sem cinto de segurança?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Quantos dias tenho para recorrer de uma multa de trânsito estadual?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    },
+    {
+      "pergunta": "Posso fazer isso com os dados pessoais?",
+      "avaliacao": "abstencao_correta",
+      "resultado": {
+        "status": "evidencia_insuficiente"
+      }
+    }
+  ]
+}

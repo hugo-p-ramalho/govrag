@@ -19,3 +19,5 @@ Revisão posterior: interface de consulta, tela de avaliação, capturas, README
 Fechamento local de portfólio: BM25 com índice invertido, paridade exata em 34 consultas, guia de integração e benchmark. Docker executado com painel e consulta autenticada usando acervo montado, raiz somente leitura e UID 10001. Próximos passos externos: destino GitHub acessível, CI remoto e LinkedIn. Avaliação com LLM real permanece pendente. Saldo da janela de cinco horas indisponível.
 
 Atualização: filtro de cobertura lexical, oito testes e comparação local Qwen2.5-0.5B-Instruct. O modo extrativo continua padrão. Sete abstenções corretas nas duas amostras com filtro. A tentativa de abrir o GitHub pelo navegador falhou antes da navegação. Sem publicação.
+
+Adicionamos importação MD/TXT com prévia, versão SHA-256 no cabeçalho HTTP e avaliação de exceções e perguntas ambíguas. O filtro de 70% eliminou uma citação indevida e perdeu duas evidências na comparação, por isso mantivemos 50%. O GitHub recusou criar o repositório. CI remoto e LinkedIn pendentes.
