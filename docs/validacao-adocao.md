@@ -44,3 +44,9 @@ No reteste do diagnóstico, as evidências passaram de 4/7 para 7/7, mantendo 7/
 python avaliar_respostas.py --perguntas perguntas-adocao.jsonl
 python avaliar_respostas.py --perguntas perguntas-referencias.jsonl
 ```
+
+### Conferência textual na fonte oficial
+
+Em uma nova coleta do HTML da Câmara, os 81 artigos foram extraídos e cada trecho das sete citações do diagnóstico corrigido foi localizado no respectivo artigo. Quando a resposta unia trechos, cada parte foi verificada separadamente. Isso confirma rastreabilidade textual. Revisão jurídica independente da suficiência e interpretação continua necessária para uso decisório.
+
+SHA-256 do HTML conferido: 5ade20f12d206504f3beb13a0595d144efc891229ad0e6badcebfa97a8a83596.
