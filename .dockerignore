@@ -3,6 +3,8 @@
 !api.py
 !govrag.py
 !respostas.py
+!referencias_lgpd.py
+!fontes.py
 !lgpd.jsonl
 !web/
 !web/**

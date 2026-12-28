@@ -17,6 +17,8 @@ jobs:
       - run: python -m unittest
       - run: python avaliar_respostas.py | diff - resultados-atualizados.json
       - run: python avaliar_respostas.py --perguntas perguntas-auditoria.jsonl | diff - resultados-auditoria.json
+      - run: python avaliar_respostas.py --perguntas perguntas-adocao.jsonl | diff - resultados-adocao-corrigido.json
+      - run: python avaliar_respostas.py --perguntas perguntas-referencias.jsonl | diff - resultados-referencias.json
       - run: node --check web/app.js
       - run: docker build -t govrag-ci .
       - run: |

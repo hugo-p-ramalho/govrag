@@ -25,3 +25,5 @@ Adicionamos importação MD/TXT com prévia, versão SHA-256 no cabeçalho HTTP 
 Correção local: perguntas com referência a ação não identificada agora se abstêm. Incisos podem recuperar a abertura do mesmo artigo quando ela fornece contexto lexical suficiente. O conjunto de contexto passou de 3 evidências esperadas e 3 abstenções corretas para 4 e 4. Conjuntos anteriores inalterados. Nenhuma tentativa de publicação.
 
 Adoção: a validação de 14 perguntas LGPD revelou 3 recusas indevidas e 1 citação indevida. Após correção do caso individual, 4/7 evidências e 7/7 abstenções no reteste. Lote posterior de 8 perguntas obteve 4/4 e 4/4. Integração com documentação pública CPython, 120 chamadas locais em quatro clientes. Pendente validar acervo alvo com revisão de domínio. Nenhuma publicação.
+
+Três recusas do diagnóstico corrigidas com referências limitadas ao acervo oficial LGPD. Reteste 7/7 evidências e 7/7 abstenções. Lote de desenvolvimento de paráfrases 3/3 evidências e 2/2 abstenções. Cinco relatórios anteriores reproduzidos. A revisão legal independente continua fora da validação local.

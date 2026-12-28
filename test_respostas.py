@@ -49,5 +49,17 @@ class AnswerTest(unittest.TestCase):
         self.assertEqual(answer(index, questions[-1]["pergunta"]),
                          {"status": "evidencia_insuficiente"})
 
+    def test_scoped_references_are_not_used_for_other_sources(self):
+        from referencias_lgpd import reference_for
+        from govrag import tokens
+        question = "Qual o percentual máximo da multa simples sobre o faturamento da empresa?"
+        source = Search([dict(id="lgpd-art-52", title="Manual", source="local",
+                              text="Art. 52. Texto de exemplo.\nII - multa simples, de até 2%")])
+        self.assertEqual(reference_for(source, set(tokens(question))), [])
+        corpus = Search(read_jsonl("lgpd.jsonl"))
+        result = answer(corpus, question)
+        self.assertEqual(result["fonte"]["id"], "lgpd-art-52")
+        self.assertIn("multa simples, de até 2%", result["citacao"])
+
     def test_threshold(self):
         self.assertEqual(answer(self.index, "prazo", 100), {"status": "evidencia_insuficiente"})

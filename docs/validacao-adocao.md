@@ -33,3 +33,14 @@ python avaliar_respostas.py --perguntas perguntas-auditoria.jsonl
 ```
 
 [Ver casos e respostas](../resultados-auditoria.json).
+
+## Correção das três recusas do diagnóstico
+
+Adicionamos referências explícitas para as consultas sobre proteção da vida no tratamento de dados sensíveis, teto percentual da multa simples e competência sancionadora da ANPD. O sistema exige os termos da intenção e verifica se os trechos oficiais estão presentes no acervo carregado. As citações mostram a abertura e os itens pertinentes do artigo. Outros acervos continuam usando a busca genérica.
+
+No reteste do diagnóstico, as evidências passaram de 4/7 para 7/7, mantendo 7/7 abstenções corretas. O lote curto de paráfrases usado durante o desenvolvimento terminou com 3/3 evidências e 2/2 abstenções. São resultados de regressão e desenvolvimento sobre correções dirigidas. Não constituem avaliação cega ou revisão jurídica. Os resultados anteriores continuam disponíveis para auditoria.
+
+```sh
+python avaliar_respostas.py --perguntas perguntas-adocao.jsonl
+python avaliar_respostas.py --perguntas perguntas-referencias.jsonl
+```

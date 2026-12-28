@@ -5,6 +5,7 @@ import re
 from urllib.request import ProxyHandler, Request, build_opener
 
 from govrag import Search, read_jsonl, tokens
+from referencias_lgpd import reference_for
 
 
 class Ollama:
@@ -73,6 +74,10 @@ def relevant_hits(index, question, min_score, min_coverage):
 
     def coverage(text):
         return len(terms.intersection(tokens(text))) / len(terms)
+
+    referenced = reference_for(index, terms)
+    if referenced:
+        return referenced
 
     ranked = index.search(question, k=5, min_score=min_score)
     hits = [hit for hit in ranked if coverage(hit["text"]) >= min_coverage]
