@@ -32,7 +32,7 @@ if resultado["status"] == "citacao":
 
 Para Java, JavaScript e outros clientes, use o mesmo JSON e consulte /openapi.json para o contrato. Guarde a chave no backend do sistema integrador. O cliente Python tem timeout e propaga erros HTTP. Trate 401 como problema de credencial, 422 como entrada inválida e 503 como indisponibilidade do gerador opcional.
 
-O limiar zero acima serve para o exemplo sintético. Ajuste-o em consultas de desenvolvimento do acervo real e meça a abstenção em um conjunto separado. A chave de exemplo também precisa ser substituída. Em rede, use HTTPS e controle de acesso. O índice carrega na inicialização. Para atualizar, troque o arquivo e reinicie o serviço. Uma instância atende um único acervo.
+O limiar zero acima serve para o exemplo sintético. Ajuste-o em consultas de desenvolvimento do acervo real e meça a abstenção em um conjunto separado. A chave de exemplo também precisa ser substituída. Em rede, use HTTPS e controle de acesso. O índice carrega na inicialização. Para atualizar, troque o arquivo e reinicie o serviço. Uma instância atende um único acervo. Os adaptadores de geração consultam diretamente o serviço em loopback, sem proxy ou redirecionamentos.
 
 ## Latência
 

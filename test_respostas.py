@@ -1,8 +1,11 @@
 import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
 import unittest
+from urllib.error import HTTPError
 
 from govrag import Search, read_jsonl
-from respostas import answer
+from respostas import LlamaCpp, Ollama, answer
 
 
 class AnswerTest(unittest.TestCase):
@@ -63,3 +66,33 @@ class AnswerTest(unittest.TestCase):
 
     def test_threshold(self):
         self.assertEqual(answer(self.index, "prazo", 100), {"status": "evidencia_insuficiente"})
+
+    def test_local_generators_do_not_follow_redirects(self):
+        received = []
+
+        class RedirectServer(BaseHTTPRequestHandler):
+            def do_POST(self):
+                received.append(self.path)
+                self.send_response(302)
+                self.send_header("Location", "/redirected")
+                self.end_headers()
+
+            def do_GET(self):
+                received.append(self.path)
+                self.send_error(404)
+
+            def log_message(self, *args):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), RedirectServer) as server:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                for generator in (Ollama, LlamaCpp):
+                    with self.assertRaises(HTTPError) as error:
+                        generator("test-model", server.server_port)("consulta sintética")
+                    self.assertEqual(error.exception.code, 302)
+            finally:
+                server.shutdown()
+                worker.join()
+        self.assertEqual(received, ["/api/generate", "/v1/chat/completions"])

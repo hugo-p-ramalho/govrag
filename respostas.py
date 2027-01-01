@@ -2,10 +2,23 @@
 import argparse
 import json
 import re
-from urllib.request import ProxyHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from govrag import Search, read_jsonl, tokens
 from referencias_lgpd import reference_for
+
+
+class RejectRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def generate_locally(url, body):
+    request = Request(url, data=json.dumps(body).encode(),
+                      headers={"Content-Type": "application/json"})
+    opener = build_opener(ProxyHandler({}), RejectRedirects())
+    with opener.open(request, timeout=60) as response:
+        return json.load(response)
 
 
 class Ollama:
@@ -33,10 +46,7 @@ class Ollama:
                     options=dict(temperature=0, seed=42, num_predict=360))
         if constrained:
             body["format"] = "json"
-        request = Request(self.url, data=json.dumps(body).encode(),
-                          headers={"Content-Type": "application/json"})
-        with build_opener(ProxyHandler({})).open(request, timeout=60) as response:
-            return json.load(response)["response"]
+        return generate_locally(self.url, body)["response"]
 
 
 class LlamaCpp(Ollama):
@@ -50,10 +60,7 @@ class LlamaCpp(Ollama):
                     temperature=0, seed=42, max_tokens=128)
         if constrained:
             body["response_format"] = {"type": "json_object"}
-        request = Request(self.url, data=json.dumps(body).encode(),
-                          headers={"Content-Type": "application/json"})
-        with build_opener(ProxyHandler({})).open(request, timeout=60) as response:
-            return json.load(response)["choices"][0]["message"]["content"]
+        return generate_locally(self.url, body)["choices"][0]["message"]["content"]
 
 
 DEPENDENT_ACTION = re.compile(r"\b(?:(?:fazer|usar|aplicar)\s+(?:isso|isto|aquilo)|"
