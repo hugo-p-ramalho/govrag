@@ -61,6 +61,15 @@ class ApiTest(unittest.TestCase):
                 response = client.post("/v1/consultas", json={"pergunta": "código de rastreio"})
                 self.assertEqual(response.json()["fonte"]["id"], "manual")
 
+    def test_acervo_rejects_unpaired_unicode_escape_before_startup(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "acervo.jsonl"
+            doc = dict(id="manual", title="Manual\ud800", source="local",
+                       text="Código de rastreio disponível.")
+            path.write_text("\n" + json.dumps(doc) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unicode inválido no campo title da linha 2"):
+                create_app(path, limiar=0)
+
     def test_invalid_generator_citation_is_http_error(self):
         with patch("api.Ollama", return_value=lambda *_: '{"trecho":99,"citacao":"inválido"}'):
             with TestClient(create_app(ROOT / "acervo-exemplo.jsonl", limiar=0,

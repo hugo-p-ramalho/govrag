@@ -9,6 +9,7 @@ import re
 import unicodedata
 
 STOP = set("a ao as com como da das de do dos e em na nas no nos o os ou para pela pelo por qual que se um uma".split())
+DOCUMENT_FIELDS = ("id", "title", "source", "text")
 
 
 def tokens(text):
@@ -24,7 +25,7 @@ class Search:
         self.opening = {}
         for doc in documents:
             if any(not isinstance(doc.get(key), str) or not doc[key].strip()
-                   for key in ("id", "title", "source", "text")) or doc["id"] in ids:
+                   for key in DOCUMENT_FIELDS) or doc["id"] in ids:
                 raise ValueError("Documento inválido ou com identificador duplicado")
             ids.add(doc["id"])
             for i, paragraph in enumerate(doc["text"].splitlines(), 1):
@@ -81,6 +82,13 @@ def decode_jsonl(raw):
                 raise ValueError(f"JSON inválido na linha {number}") from exc
             if not isinstance(row, dict):
                 raise ValueError(f"Esperado objeto JSON na linha {number}")
+            for key in DOCUMENT_FIELDS:
+                value = row.get(key)
+                if isinstance(value, str):
+                    try:
+                        value.encode("utf-8")
+                    except UnicodeEncodeError as exc:
+                        raise ValueError(f"Unicode inválido no campo {key} da linha {number}") from exc
             yield row
 
 
