@@ -7,6 +7,35 @@ from pathlib import Path
 from govrag import Search
 
 
+MARKDOWN_STRUCTURE = re.compile(r"^(?:#{1,6}(?:\s|$)|>|[-+*]\s|\d+[.)]\s|\||(?:=+|-+|\*{3,}|_{3,})\s*$)")
+MARKDOWN_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def markdown_passages(text):
+    passages, paragraph = [], []
+    fence = None
+    for line in text.split("\n"):
+        stripped = line.strip()
+        marker = MARKDOWN_FENCE.match(line)
+        if fence:
+            passages.append(line)
+            if (marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence)
+                    and not marker[2].strip()):
+                fence = None
+        elif marker or not stripped or MARKDOWN_STRUCTURE.match(stripped) or line.startswith(("    ", "\t")):
+            if paragraph:
+                passages.append(" ".join(paragraph))
+                paragraph.clear()
+            if marker:
+                fence = marker[1]
+            passages.append(line)
+        else:
+            paragraph.append(stripped)
+    if paragraph:
+        passages.append(" ".join(paragraph))
+    return "\n".join(passages)
+
+
 def import_documents(paths):
     documents = []
     for path in paths:
@@ -16,6 +45,8 @@ def import_documents(paths):
         if path.suffix.lower() == ".txt":
             text = "\n".join(" ".join(block.split())
                              for block in re.split(r"\n[ \t]*\n", text) if block.strip())
+        else:
+            text = markdown_passages(text)
         documents.append(dict(id=path.stem, title=path.stem, source=path.name, text=text))
     return documents, Search(documents)
 

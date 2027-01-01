@@ -48,7 +48,7 @@ Medições sequenciais sobre 81 artigos com perguntas repetidas. O tempo de inic
 
 ### Importação de Markdown ou texto
 
-Use `python importar_acervo.py exemplos/entregas.md` para validar e pré-visualizar até cinco trechos. Acrescente `--saida meu-acervo.jsonl` para salvar. Cada arquivo gera um documento. Use nomes base distintos e UTF-8. O título e o identificador vêm do nome base. A conversão preserva o Markdown como texto e usa a mesma segmentação da busca.
+Use `python importar_acervo.py exemplos/entregas.md` para validar e pré-visualizar até cinco trechos. Acrescente `--saida meu-acervo.jsonl` para salvar. Cada arquivo gera um documento. Use nomes base distintos e UTF-8. O título e o identificador vêm do nome base. A conversão mantém a marcação como texto, junta linhas corridas do mesmo parágrafo e preserva fronteiras de títulos, listas e blocos de código.
 
 A rota de consulta inclui o cabeçalho X-GovRAG-Corpus-Version com o SHA-256 do JSONL carregado. Ele também acompanha respostas de abstenção bem-sucedidas. Registre esse identificador junto da citação para rastrear a versão do acervo. O formato do corpo JSON continua igual.
 
